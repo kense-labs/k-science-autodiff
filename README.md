@@ -1,6 +1,6 @@
 # k-science-autodiff
 
-K1638 · 自动微分 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1638 · 自动微分 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 前向模式对偶数（Dual Number）自动微分引擎，支持加减乘除与多项式/有理函数精确链式求导。
 
@@ -11,7 +11,7 @@ K1638 · 自动微分 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import science_autodiff;`：
 
 ```sh
-k add kense-labs/k-science-autodiff --version "^0.1.0"
+k add kense-labs/k-science-autodiff --version "^0.1.1"
 k lock
 k audit
 ```
