@@ -1,0 +1,28 @@
+# 有限域契约验证
+
+- 实现提交 `82f1fbf6eb3ea93d7f11f1c95e41eb1bd69036f0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- [端到端程序](../tests/e2e.k) 通过。验证范围为前向模式对偶数（Dual Number）自动微分引擎，支持加减乘除与多项式/有理函数精确链式求导。
+- [独立判据及枚举](model.k) 生成 15 个观察值，期望为真的有 11 个，为假的有 4 个。
+- 输入边界为算子类型 0..4、除零边界与自变量取值共 30 组状态，对照解析求导公式。
+- 契约文件 SHA-256 为 `045090604ac2e627f7e7c09ee4dd3e73589ca13589c696dd8e949989fc4fb470`。
+
+## 结果
+
+```text
+states: 29 generated, 15 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=14 Evaluate=14
+VERDICT: PASS
+states: 31 generated, 16 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=15 Evaluate=15
+VERDICT: PASS
+```
+
+TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的循环确定。每行包含编号、独立预期、实际判定与后置条件。模型校验判定相符且后置条件成立。检查对象是实际 K 代码在有限域内的结果表，不覆盖未枚举输入、真实并发交错、编译器正确性或外部服务行为。
+
+## 反例
+
+在临时副本把 `    if op < 0 || op > 3 {` 改为 `    if op < 0 || op >= 3 {` 后，第 9 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+
+## 复核
+
+运行 `k run tests/e2e.k` 和 `k run verification/model.k`。正式复核使用 kense 主仓库的 [验证脚本](https://github.com/kense-labs/kense/blob/main/ecosystem/verify.py) 和 dmoka/skills 的 model-check-design 工具。
