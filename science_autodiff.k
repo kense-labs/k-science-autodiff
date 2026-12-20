@@ -2,7 +2,7 @@ namespace science_autodiff;
 
 import std;
 import math;
-import .internal.core;
+import .internal.science_autodiff_core;
 
 struct DiffVal {
     ok:    bool = false,
@@ -22,28 +22,28 @@ fn differentiate(op: i64, a: f64, b: f64, c: f64, x: f64) -> DiffVal {
     if op < 0 || op > 3 {
         return DiffVal { ok: false, rc: 1, .. };
     }
-    let dx = core::Dual { val: x, dot: 1.0 };
-    let da = core::Dual { val: a, dot: 0.0 };
-    let db = core::Dual { val: b, dot: 0.0 };
-    let dc = core::Dual { val: c, dot: 0.0 };
-    let lin = core::add(core::mul(da, dx), db);
+    let dx = science_autodiff_core::Dual { val: x, dot: 1.0 };
+    let da = science_autodiff_core::Dual { val: a, dot: 0.0 };
+    let db = science_autodiff_core::Dual { val: b, dot: 0.0 };
+    let dc = science_autodiff_core::Dual { val: c, dot: 0.0 };
+    let lin = science_autodiff_core::add(science_autodiff_core::mul(da, dx), db);
     if op == 0 {
         return DiffVal { ok: true, rc: 0, value: lin.val, grad: lin.dot };
     }
     if op == 1 {
-        let sq = core::mul(lin, lin);
+        let sq = science_autodiff_core::mul(lin, lin);
         return DiffVal { ok: true, rc: 0, value: sq.val, grad: sq.dot };
     }
     if op == 2 {
-        let den = core::add(dx, dc);
+        let den = science_autodiff_core::add(dx, dc);
         if abs(den.val) < 1.0e-12 {
             return DiffVal { ok: false, rc: 2, .. };
         }
-        let q = core::div(lin, den);
+        let q = science_autodiff_core::div(lin, den);
         return DiffVal { ok: true, rc: 0, value: q.val, grad: q.dot };
     }
-    let x2 = core::mul(dx, dx);
-    let x3 = core::mul(x2, dx);
-    let res = core::add(x3, core::mul(da, dx));
+    let x2 = science_autodiff_core::mul(dx, dx);
+    let x3 = science_autodiff_core::mul(x2, dx);
+    let res = science_autodiff_core::add(x3, science_autodiff_core::mul(da, dx));
     return DiffVal { ok: true, rc: 0, value: res.val, grad: res.dot };
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace science_autodiff_core;
 
 import std;
 
