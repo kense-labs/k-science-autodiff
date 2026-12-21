@@ -11,14 +11,14 @@ struct DiffVal {
     grad:  f64  = 0.0,
 }
 
-fn autodiff_diagnostic(rc: i64) -> const u8[:] {
+inline fn autodiff_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid autodiff expression opcode"; }
     return "division by zero in dual evaluation";
 }
 
 // Evaluates f(x) and f'(x): 0=a*x+b, 1=(a*x+b)^2, 2=(a*x+b)/(x+c), 3=x^3+a*x
-fn differentiate(op: i64, a: f64, b: f64, c: f64, x: f64) -> DiffVal {
+inline fn differentiate(op: i64, a: f64, b: f64, c: f64, x: f64) -> DiffVal {
     if op < 0 || op > 3 {
         return DiffVal { ok: false, rc: 1, .. };
     }
